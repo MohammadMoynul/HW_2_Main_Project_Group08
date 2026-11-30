@@ -8,7 +8,7 @@ import time
 micropython.alloc_emergency_exception_buf(200)
 
 class HeartRateMonitor:
-    def _init_(self):
+    def __init__(self):
         self.i2c = I2C(1, scl=Pin(15), sda=Pin(14), freq=400000)
         self.oled = SSD1306_I2C(128, 64, self.i2c)
         self.adc = ADC(Pin(26))
@@ -94,6 +94,6 @@ class HeartRateMonitor:
                 self.process_data()
                 self.update_display()
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     monitor = HeartRateMonitor()
     monitor.run()
